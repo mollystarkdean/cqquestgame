@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CQ Quest: A Ham Radio Adventure</title>
+<meta name="description" content="An 8-bit world-map adventure that teaches new Technician-class ham radio operators the basics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud" hidden>
+    <div class="hud-box"><span id="hud-world">WORLD 1</span></div>
+    <div class="hud-box"><canvas id="hud-avatar" width="48" height="60"></canvas><span id="hud-name"></span></div>
+    <div class="hud-box pmeter" id="pmeter" aria-label="Progress"></div>
+    <div class="hud-box">$ <span id="hud-coins">0</span></div>
+    <div class="hud-box">&#9873; <span id="hud-cleared">0</span>/<span id="hud-total">0</span></div>
+    <button id="btn-mute" class="hud-btn" aria-label="Toggle sound">SND ON</button>
+    <button id="btn-home" class="hud-btn">MAP</button>
+  </header>
+
+  <main>
+    <section id="screen-title" class="screen active">
+      <div class="t-sky" aria-hidden="true">
+        <div class="tcloud tc1"></div><div class="tcloud tc2"></div><div class="tcloud tc3"></div>
+        <div class="thill"></div><div class="tbush"></div>
+      </div>
+      <div class="title-card">
+        <div class="logo" role="heading" aria-level="1" aria-label="CQ Quest">
+          <span class="w w1" data-t="CQ" aria-hidden="true">CQ</span>
+          <span class="w w2" data-t="QUEST" aria-hidden="true">QUEST</span>
+          <div class="tag">A HAM RADIO ADVENTURE</div>
+        </div>
+        <p class="copy">&copy;2026 FAN-MADE EDUCATIONAL GAME</p>
+        <button id="btn-start" class="menu-btn"><span class="cur">&#9654;</span> START GAME</button>
+        <p class="top">TOP- <span id="top-score">000000</span></p>
+        <p class="pick">CHOOSE YOUR OPERATOR: &larr; &rarr; OR TAP</p>
+      </div>
+      <div class="chars" id="char-select"></div>
+      <div class="tground"></div>
+    </section>
+
+    <section id="screen-map" class="screen">
+      <div id="map"></div>
+    </section>
+
+    <section id="screen-level" class="screen">
+      <div id="scene">
+        <div class="hills"></div>
+        <div id="level-title"></div>
+        <div id="blocks"></div>
+        <canvas id="hero" width="64" height="80" aria-hidden="true"></canvas>
+        <div id="flag" hidden><div class="pole"></div><button id="btn-boss" class="flag-btn" aria-label="Start boss quiz">BOSS<br>QUIZ</button></div>
+        <div id="pause-tag" hidden>PAUSE</div>
+        <div class="ground"></div>
+      </div>
+      <p id="controls-hint">ARROWS = MOVE/JUMP &middot; SPACE = A (JUMP) &middot; SHIFT = B (RUN) &middot; ENTER = START &middot; ESC = SELECT</p>
+      <div id="nes" aria-label="On-screen controller">
+        <div class="nes-face">
+          <div class="dpad">
+            <button data-k="up" class="u" aria-label="Up (jump)">&#9650;</button>
+            <button data-k="left" class="l" aria-label="Left">&#9664;</button>
+            <span class="c"></span>
+            <button data-k="right" class="r" aria-label="Right">&#9654;</button>
+            <button data-k="down" class="dn" aria-label="Down">&#9660;</button>
+          </div>
+          <div class="ss">
+            <div><button data-k="select" class="pill" aria-label="Select: back to map"></button><span>SELECT</span></div>
+            <div><button data-k="start" class="pill" aria-label="Start: pause"></button><span>START</span></div>
+          </div>
+          <div class="ab">
+            <div><button data-k="run" class="round" aria-label="B: run"></button><span>B</span></div>
+            <div><button data-k="jump" class="round" aria-label="A: jump"></button><span>A</span></div>
+          </div>
+        </div>
+        <div class="nes-brand">CQ PAD</div>
+      </div>
+      <div id="clear-banner" hidden><div>COURSE CLEAR!</div><div class="card">73</div><div class="sm">YOU GOT A CARD</div></div>
+      <div id="dialog" class="dialog" hidden>
+        <div id="dialog-text"></div>
+        <button id="dialog-ok" class="big-btn small-btn">OK</button>
+      </div>
+      <div id="quiz" class="dialog" hidden>
+        <div id="quiz-q"></div>
+        <div id="quiz-options"></div>
+        <div id="quiz-fb"></div>
+        <button id="quiz-next" class="big-btn small-btn" hidden>CONTINUE</button>
+      </div>
+      <button id="btn-back" class="back">&larr; MAP</button>
+    </section>
+
+    <section id="screen-end" class="screen">
+      <div class="title-card">
+        <h2>COURSE CLEAR!</h2>
+        <canvas id="end-hero" width="64" height="80"></canvas>
+        <p id="end-text"></p>
+        <p class="small">73 &amp; GOOD DX!</p>
+        <button id="btn-end-map" class="big-btn">BACK TO MAP</button>
+        <button id="btn-reset" class="big-btn ghost">RESET SAVE</button>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">Fan-made educational game &middot; Not affiliated with Nintendo, the ARRL, or the FCC &middot; Check current FCC rules before you transmit.</footer>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
